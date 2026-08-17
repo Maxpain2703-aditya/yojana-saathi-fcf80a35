@@ -17,9 +17,11 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthenticatedApplicationsRouteImport } from './routes/_authenticated/applications'
 import { Route as AuthenticatedBenefitsRouteImport } from './routes/_authenticated/benefits'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
 import { Route as SchemesIndexRouteImport } from './routes/schemes/index'
 import { Route as SchemesSlugRouteImport } from './routes/schemes/$slug'
@@ -63,6 +65,12 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedApplicationsRoute =
+  AuthenticatedApplicationsRouteImport.update({
+    id: '/applications',
+    path: '/applications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBenefitsRoute = AuthenticatedBenefitsRouteImport.update({
   id: '/benefits',
   path: '/benefits',
@@ -76,6 +84,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
@@ -102,9 +115,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/simulator': typeof SimulatorRoute
   '/terms': typeof TermsRoute
+  '/applications': typeof AuthenticatedApplicationsRoute
   '/benefits': typeof AuthenticatedBenefitsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/saved': typeof AuthenticatedSavedRoute
   '/schemes/$slug': typeof SchemesSlugRoute
   '/schemes/': typeof SchemesIndexRoute
@@ -117,9 +132,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/simulator': typeof SimulatorRoute
   '/terms': typeof TermsRoute
+  '/applications': typeof AuthenticatedApplicationsRoute
   '/benefits': typeof AuthenticatedBenefitsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/saved': typeof AuthenticatedSavedRoute
   '/schemes/$slug': typeof SchemesSlugRoute
   '/schemes': typeof SchemesIndexRoute
@@ -134,9 +151,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/simulator': typeof SimulatorRoute
   '/terms': typeof TermsRoute
+  '/_authenticated/applications': typeof AuthenticatedApplicationsRoute
   '/_authenticated/benefits': typeof AuthenticatedBenefitsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/saved': typeof AuthenticatedSavedRoute
   '/schemes/$slug': typeof SchemesSlugRoute
   '/schemes/': typeof SchemesIndexRoute
@@ -151,9 +170,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/simulator'
     | '/terms'
+    | '/applications'
     | '/benefits'
     | '/dashboard'
     | '/onboarding'
+    | '/profile'
     | '/saved'
     | '/schemes/$slug'
     | '/schemes/'
@@ -166,9 +187,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/simulator'
     | '/terms'
+    | '/applications'
     | '/benefits'
     | '/dashboard'
     | '/onboarding'
+    | '/profile'
     | '/saved'
     | '/schemes/$slug'
     | '/schemes'
@@ -182,9 +205,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/simulator'
     | '/terms'
+    | '/_authenticated/applications'
     | '/_authenticated/benefits'
     | '/_authenticated/dashboard'
     | '/_authenticated/onboarding'
+    | '/_authenticated/profile'
     | '/_authenticated/saved'
     | '/schemes/$slug'
     | '/schemes/'
@@ -261,6 +286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/applications': {
+      id: '/_authenticated/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof AuthenticatedApplicationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/benefits': {
       id: '/_authenticated/benefits'
       path: '/benefits'
@@ -280,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/saved': {
@@ -307,16 +346,20 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedApplicationsRoute: typeof AuthenticatedApplicationsRoute
   AuthenticatedBenefitsRoute: typeof AuthenticatedBenefitsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedSavedRoute: typeof AuthenticatedSavedRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedApplicationsRoute: AuthenticatedApplicationsRoute,
   AuthenticatedBenefitsRoute: AuthenticatedBenefitsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedSavedRoute: AuthenticatedSavedRoute,
 }
 
