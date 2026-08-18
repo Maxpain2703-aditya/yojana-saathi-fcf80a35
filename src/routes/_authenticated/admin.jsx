@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
-import { adminUpsertScheme, fetchIsAdmin, fetchSchemes } from "@/lib/api";
+import { adminFetchAllSchemes, adminUpsertScheme, fetchIsAdmin } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { CATEGORY_META } from "@/lib/constants";
 
@@ -43,8 +43,8 @@ function AdminPage() {
     enabled: Boolean(user),
   });
   const schemesQuery = useQuery({
-    queryKey: ["schemes"],
-    queryFn: fetchSchemes,
+    queryKey: ["admin-schemes"],
+    queryFn: adminFetchAllSchemes,
     enabled: adminQuery.data === true,
   });
 
@@ -63,9 +63,9 @@ function AdminPage() {
   async function toggleActive(scheme) {
     setBusyId(scheme.id);
     try {
-      await adminUpsertScheme({ id: scheme.id, is_active: !scheme.is_active });
-      await queryClient.invalidateQueries({ queryKey: ["schemes"] });
-      toast.success(scheme.is_active ? "Scheme hidden" : "Scheme published");
+      await adminUpsertScheme({ id: scheme.id, active: !scheme.active });
+      await queryClient.invalidateQueries({ queryKey: ["admin-schemes"] });
+      toast.success(scheme.active ? "Scheme hidden" : "Scheme published");
     } catch {
       toast.error("Only admins can change schemes.");
     } finally {
@@ -94,7 +94,7 @@ function AdminPage() {
   }
 
   const total = schemesQuery.data?.length ?? 0;
-  const active = (schemesQuery.data ?? []).filter((s) => s.is_active).length;
+  const active = (schemesQuery.data ?? []).filter((s) => s.active).length;
 
   return (
     <AppShell isAdmin>
@@ -130,10 +130,10 @@ function AdminPage() {
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted-foreground">
-                  {scheme.is_active ? "Live" : "Hidden"}
+                  {scheme.active ? "Live" : "Hidden"}
                 </span>
                 <Switch
-                  checked={scheme.is_active}
+                  checked={scheme.active}
                   disabled={busyId === scheme.id}
                   onCheckedChange={() => toggleActive(scheme)}
                   aria-label={`Toggle ${scheme.name}`}
