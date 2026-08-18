@@ -88,6 +88,60 @@ export type Database = {
         }
         Relationships: []
       }
+      citizen_documents: {
+        Row: {
+          confidence: number | null
+          created_at: string
+          doc_type: string
+          error_message: string | null
+          extracted_data: Json
+          file_name: string
+          file_path: string
+          file_size: number
+          id: string
+          is_demo: boolean
+          mime_type: string
+          status: string
+          updated_at: string
+          user_id: string
+          warnings: string[]
+        }
+        Insert: {
+          confidence?: number | null
+          created_at?: string
+          doc_type?: string
+          error_message?: string | null
+          extracted_data?: Json
+          file_name: string
+          file_path: string
+          file_size?: number
+          id?: string
+          is_demo?: boolean
+          mime_type: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          warnings?: string[]
+        }
+        Update: {
+          confidence?: number | null
+          created_at?: string
+          doc_type?: string
+          error_message?: string | null
+          extracted_data?: Json
+          file_name?: string
+          file_path?: string
+          file_size?: number
+          id?: string
+          is_demo?: boolean
+          mime_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          warnings?: string[]
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           academic_level: string | null
