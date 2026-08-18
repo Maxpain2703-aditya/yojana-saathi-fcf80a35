@@ -110,3 +110,9 @@ export async function adminUpsertScheme(payload) {
   if (error) throw error;
   return data;
 }
+
+export async function adminFetchAllSchemes() {
+  const { data, error } = await supabase.from("schemes").select("*").order("name");
+  if (error) throw error;
+  return data ?? [];
+}
