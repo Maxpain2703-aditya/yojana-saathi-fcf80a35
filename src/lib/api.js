@@ -116,3 +116,56 @@ export async function adminFetchAllSchemes() {
   if (error) throw error;
   return data ?? [];
 }
+
+export async function fetchDocuments(userId) {
+  const { data, error } = await supabase
+    .from("citizen_documents")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function uploadDocument(userId, file) {
+  const id = crypto.randomUUID();
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+  const path = `${userId}/${id}/original.${ext}`;
+  const { error: uploadError } = await supabase.storage
+    .from("citizen-documents")
+    .upload(path, file, { contentType: file.type, upsert: false });
+  if (uploadError) throw uploadError;
+
+  const { data, error } = await supabase
+    .from("citizen_documents")
+    .insert({
+      id,
+      user_id: userId,
+      file_path: path,
+      file_name: file.name,
+      mime_type: file.type,
+      file_size: file.size,
+      status: "uploaded",
+    })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateDocument(id, patch) {
+  const { data, error } = await supabase
+    .from("citizen_documents")
+    .update(patch)
+    .eq("id", id)
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteDocument(doc) {
+  await supabase.storage.from("citizen-documents").remove([doc.file_path]);
+  const { error } = await supabase.from("citizen_documents").delete().eq("id", doc.id);
+  if (error) throw error;
+}
