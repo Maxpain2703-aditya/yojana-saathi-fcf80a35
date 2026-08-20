@@ -3,6 +3,7 @@ import {
   Bookmark,
   ClipboardList,
   Compass,
+  FileText,
   LayoutDashboard,
   LogOut,
   Shield,
@@ -21,13 +22,14 @@ const NAV = [
   { to: "/benefits", label: "My Benefits", icon: Wallet },
   { to: "/schemes", label: "Explore", icon: Compass },
   { to: "/saved", label: "Saved", icon: Bookmark },
+  { to: "/documents", label: "Documents", icon: FileText },
   { to: "/applications", label: "Applications", icon: ClipboardList },
   { to: "/saathi-ai", label: "Saathi AI", icon: Sparkles },
   { to: "/profile", label: "Profile", icon: UserRound },
 ];
 
 const MOBILE_NAV = NAV.filter((n) =>
-  ["/dashboard", "/schemes", "/saved", "/applications", "/saathi-ai"].includes(n.to),
+  ["/dashboard", "/schemes", "/documents", "/applications", "/saathi-ai"].includes(n.to),
 );
 
 export function AppShell({ children, isAdmin }) {
